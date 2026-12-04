@@ -19,8 +19,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Android SDK 36
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Setup Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
@@ -47,7 +49,6 @@ jobs:
           echo "project_dir=$PROJECT_DIR" >> $GITHUB_OUTPUT
           echo "Projeto localizado em: $PROJECT_DIR"
 
-          # Limpeza preventiva de arquivos extras que quebram o build
           find "$PROJECT_DIR" -name "google-services.json" -delete
           find "$PROJECT_DIR" -name "secrets.properties" -delete
           find "$PROJECT_DIR" -name "debug.keystore" -delete
